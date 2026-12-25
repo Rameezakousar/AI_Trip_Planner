@@ -1,3 +1,4 @@
+
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
@@ -5,46 +6,141 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Trip Planner</title>
-<link rel="stylesheet" href="{% static 'style.css' %}">
+
+    <title>AI Trip Planner | Explore the World</title>
+
+    <meta name="description" content="Plan smarter journeys with AI Trip Planner. Discover destinations, hotels, weather, budgets and personalized itineraries.">
+
+    <!-- Correct CSS path -->
+    <link rel="stylesheet" href="{% static 'style.css' %}">
 </head>
 
 <body>
 
-<nav>
-    <div class="logo">
-        🌍 AI Trip Planner
-    </div>
+    <!-- Navigation -->
+    <nav class="navbar">
 
-    <ul>
-        <li><a href="#">Home</a></li>
-        <li><a href="#">Features</a></li>
-        <li><a href="#">About</a></li>
-        <li><a href="#">Contact</a></li>
-    </ul>
-
-    <a href="/login/" class="login-btn">Login</a>
-</nav>
-
-<section class="hero">
-
-    <div class="hero-content">
-
-        <h1>Travel Smarter With AI</h1>
-
-        <p>
-            Plan your perfect journey in seconds using Artificial Intelligence.
-            Discover destinations, hotels, weather, budgets and complete itineraries.
-        </p>
-
-        <div class="buttons">
-            <a href="/plan-trip/" class="btn-primary">Start Planning</a>
-            <a href="#" class="btn-secondary">Watch Demo</a>
+        <div class="logo">
+            🌍 <span>AI Trip Planner</span>
         </div>
 
-    </div>
+        <ul class="nav-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
 
-</section>
+        <a href="/login/" class="login-btn">Login</a>
+
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <span class="hero-tag">
+                ✨ YOUR JOURNEY, POWERED BY AI
+            </span>
+
+            <h1>
+                Explore the World.<br>
+                <span>Travel Smarter With AI.</span>
+            </h1>
+
+            <p>
+                Your dream destination is just a few clicks away.
+                Discover beautiful places, explore hotels, check weather,
+                manage your budget and generate personalized travel itineraries.
+            </p>
+
+            <div class="buttons">
+
+                <a href="/plan-trip/" class="btn-primary">
+                    Start Planning →
+                </a>
+
+                <a href="#features" class="btn-secondary">
+                    Explore Features
+                </a>
+
+            </div>
+
+            <div class="hero-note">
+                🌎 Discover more. Plan better. Travel smarter.
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Features -->
+    <section class="features" id="features">
+
+        <div class="section-heading">
+
+            <span>WHAT WE OFFER</span>
+
+            <h2>Everything You Need for Your Journey</h2>
+
+            <p>
+                Smart travel planning made simple with Artificial Intelligence.
+            </p>
+
+        </div>
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+                <div class="feature-icon">🤖</div>
+                <h3>AI Trip Planning</h3>
+                <p>Generate personalized travel itineraries with AI.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🏨</div>
+                <h3>Hotel Discovery</h3>
+                <p>Explore accommodation options for your journey.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🌤️</div>
+                <h3>Live Weather</h3>
+                <p>Check weather information before you travel.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h3>Budget Planning</h3>
+                <p>Organize your travel expenses more effectively.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- About -->
+    <section class="about" id="about">
+
+        <h2>Travel Planning Made Intelligent</h2>
+
+        <p>
+            AI Trip Planner combines Artificial Intelligence
+            and smart travel information to make journey planning
+            easier, faster and more convenient.
+        </p>
+
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+
+        <p>© 2026 AI Trip Planner. All Rights Reserved.</p>
+
+        <p>Explore More. Travel Smarter. 🌍</p>
+
+    </footer>
 
 </body>
 </html>
