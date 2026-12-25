@@ -1,22 +1,212 @@
+
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Plan My Trip | AI Trip Planner</title>
 
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f6fc;
+            color: #263248;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 6%;
+            background: white;
+            box-shadow: 0 3px 15px rgba(0,0,0,.06);
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: #1769e0;
+        }
+
+        .navbar ul {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .navbar a {
+            text-decoration: none;
+            color: #344054;
+            font-weight: 600;
+        }
+
+        .navbar a:hover {
+            color: #1769e0;
+        }
+
+        .navbar .login-btn {
+            background: #1769e0;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+        }
+
+        .trip-container {
+            min-height: calc(100vh - 75px);
+            padding: 45px 15px;
+            background:
+                radial-gradient(circle at top left, #dceaff, transparent 40%),
+                #f3f6fc;
+        }
+
+        .trip-card {
+            max-width: 680px;
+            margin: auto;
+            background: white;
+            padding: 38px;
+            border-radius: 20px;
+            box-shadow: 0 10px 35px rgba(30,60,100,.09);
+        }
+
+        .form-heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .form-icon {
+            width: 65px;
+            height: 65px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #e8f0ff;
+            border-radius: 18px;
+            font-size: 32px;
+            margin: 0 auto 18px;
+        }
+
+        .form-heading h1 {
+            font-size: 28px;
+            color: #1769e0;
+            margin-bottom: 10px;
+        }
+
+        .form-heading p {
+            color: #788397;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .form-group {
+            margin-bottom: 19px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            color: #344054;
+            margin-bottom: 9px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #dce2ec;
+            border-radius: 9px;
+            font-size: 15px;
+            background: #fff;
+            color: #344054;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #1769e0;
+            box-shadow: 0 0 0 3px rgba(23,105,224,.10);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(120deg, #1769e0, #7048d8);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform .2s, box-shadow .2s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 18px rgba(23,105,224,.25);
+        }
+
+        .form-note {
+            text-align: center;
+            color: #8993a5;
+            font-size: 12px;
+            margin-top: 18px;
+        }
+
+        @media(max-width: 600px) {
+            .navbar {
+                justify-content: center;
+                text-align: center;
+            }
+
+            .navbar ul {
+                justify-content: center;
+                gap: 16px;
+            }
+
+            .trip-container {
+                padding: 25px 12px;
+            }
+
+            .trip-card {
+                padding: 25px 18px;
+            }
+
+            .form-heading h1 {
+                font-size: 23px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
 <nav class="navbar">
 
-    <div class="logo">
-        🌍 AI Trip Planner
-    </div>
+    <div class="logo">🌍 AI Trip Planner</div>
 
     <ul>
         <li><a href="/profile/">Profile</a></li>
@@ -24,89 +214,133 @@
         <li><a href="/plan-trip/">Plan Trip</a></li>
     </ul>
 
-    <a href="/" class="login-btn">
-        Home
-    </a>
+    <a href="/" class="login-btn">Home</a>
 
 </nav>
 
-<div class="trip-container">
+<main class="trip-container">
 
-    <div class="trip-card">
+    <section class="trip-card">
 
-        <h1>✈ Plan Your Dream Trip</h1>
+        <div class="form-heading">
+            <div class="form-icon">✈️</div>
 
-        <p>Fill in the details below.</p>
+            <h1>Plan Your Dream Trip</h1>
+
+            <p>
+                Tell us about your travel preferences.
+                Let AI help you create a personalized itinerary!
+            </p>
+        </div>
 
         <form method="POST">
 
             {% csrf_token %}
 
-            <input type="text"
-                   name="destination"
-                   placeholder="Destination"
-                   required>
+            <div class="form-group">
+                <label for="destination">📍 Destination</label>
+                <input
+                    type="text"
+                    id="destination"
+                    name="destination"
+                    placeholder="Where do you want to go?"
+                    required
+                >
+            </div>
 
-            <label>Start Date</label>
-            <input type="date"
-                   name="start_date"
-                   required>
+            <div class="form-row">
 
-            <label>End Date</label>
-            <input type="date"
-                   name="end_date"
-                   required>
+                <div class="form-group">
+                    <label for="start_date">📅 Start Date</label>
+                    <input
+                        type="date"
+                        id="start_date"
+                        name="start_date"
+                        required
+                    >
+                </div>
 
-            <input type="number"
-                   name="budget"
-                   placeholder="Budget (₹)"
-                   required>
+                <div class="form-group">
+                    <label for="end_date">📅 End Date</label>
+                    <input
+                        type="date"
+                        id="end_date"
+                        name="end_date"
+                        required
+                    >
+                </div>
 
-            <input type="number"
-                   name="travelers"
-                   placeholder="Number of Travelers"
-                   required>
+            </div>
 
-            <select name="hotel">
+            <div class="form-row">
 
-                <option value="">Hotel Preference</option>
+                <div class="form-group">
+                    <label for="budget">💰 Budget (₹)</label>
+                    <input
+                        type="number"
+                        id="budget"
+                        name="budget"
+                        placeholder="Enter your budget"
+                        min="1"
+                        required
+                    >
+                </div>
 
-                <option>Budget Hotel</option>
+                <div class="form-group">
+                    <label for="travelers">👥 Travelers</label>
+                    <input
+                        type="number"
+                        id="travelers"
+                        name="travelers"
+                        placeholder="Number of people"
+                        min="1"
+                        required
+                    >
+                </div>
 
-                <option>3 Star</option>
+            </div>
 
-                <option>4 Star</option>
+            <div class="form-row">
 
-                <option>5 Star Luxury</option>
+                <div class="form-group">
+                    <label for="hotel">🏨 Hotel Preference</label>
 
-            </select>
+                    <select id="hotel" name="hotel">
+                        <option value="">Select hotel</option>
+                        <option>Budget Hotel</option>
+                        <option>3 Star</option>
+                        <option>4 Star</option>
+                        <option>5 Star Luxury</option>
+                    </select>
+                </div>
 
-            <select name="transport">
+                <div class="form-group">
+                    <label for="transport">🚗 Transport</label>
 
-                <option value="">Transport</option>
+                    <select id="transport" name="transport">
+                        <option value="">Select transport</option>
+                        <option>Flight</option>
+                        <option>Train</option>
+                        <option>Bus</option>
+                        <option>Car</option>
+                    </select>
+                </div>
 
-                <option>Flight</option>
+            </div>
 
-                <option>Train</option>
-
-                <option>Bus</option>
-
-                <option>Car</option>
-
-            </select>
-
-            <button type="submit">
-
+            <button type="submit" class="submit-btn">
                 🤖 Generate AI Trip
-
             </button>
+
+            <p class="form-note">
+                Your next adventure is just one click away! 🌍
+            </p>
 
         </form>
 
-    </div>
+    </section>
 
-</div>
+</main>
 
 </body>
-
 </html>
