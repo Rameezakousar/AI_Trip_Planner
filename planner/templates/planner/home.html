@@ -29,6 +29,7 @@
             color: #172554;
         }
 
+        /* NAVBAR */
         .navbar {
             position: sticky;
             top: 0;
@@ -36,52 +37,57 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 18px 7%;
+            padding: 18px 5%;
             background: white;
             box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+            gap: 20px;
         }
 
         .logo {
             font-size: 21px;
             font-weight: 800;
             color: #1d4ed8;
+            white-space: nowrap;
         }
 
         .nav-links {
-    display: flex;
-    gap: 22px;
-    list-style: none;
-    margin-left: auto;
-    margin-right: 35px;
-    align-items: center;
-}
-        
+            display: flex;
+            gap: 22px;
+            list-style: none;
+            margin-left: auto;
+            margin-right: 25px;
+            align-items: center;
+        }
 
         .nav-links a {
             text-decoration: none;
             color: #334155;
             font-size: 14px;
             font-weight: 600;
+            white-space: nowrap;
         }
 
         .nav-links a:hover {
             color: #2563eb;
         }
 
-        /* UPDATED BIGGER LOGIN BUTTON */
+        /* LARGE LOGIN BUTTON ON RIGHT */
         .login-btn {
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             text-decoration: none;
             background: linear-gradient(135deg, #2563eb, #6d5dfc);
             color: white;
-            padding: 15px 38px;
-            min-width: 125px;
+            padding: 17px 42px;
+            min-width: 145px;
             text-align: center;
             border-radius: 12px;
-            font-size: 16px;
+            font-size: 17px;
             font-weight: 700;
             box-shadow: 0 5px 15px rgba(37, 99, 235, 0.25);
             transition: 0.3s ease;
+            white-space: nowrap;
         }
 
         .login-btn:hover {
@@ -89,6 +95,7 @@
             box-shadow: 0 9px 22px rgba(37, 99, 235, 0.35);
         }
 
+        /* HERO */
         .hero {
             min-height: 570px;
             padding: 100px 8%;
@@ -197,6 +204,7 @@
             line-height: 1.7;
         }
 
+        /* FEATURES */
         .feature-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -239,6 +247,7 @@
             line-height: 1.7;
         }
 
+        /* HOW IT WORKS */
         .how-section {
             background: #eff6ff;
         }
@@ -280,6 +289,7 @@
             line-height: 1.7;
         }
 
+        /* ABOUT */
         .about {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -319,6 +329,7 @@
             font-weight: 600;
         }
 
+        /* WHY CHOOSE US */
         .why-section {
             background: #0f2550;
             color: white;
@@ -358,6 +369,7 @@
             font-size: 14px;
         }
 
+        /* CTA */
         .cta {
             text-align: center;
             background: #eff6ff;
@@ -373,6 +385,7 @@
             margin-bottom: 25px;
         }
 
+        /* FOOTER */
         footer {
             background: #071b3a;
             color: white;
@@ -413,16 +426,29 @@
             font-size: 13px;
         }
 
-        @media (max-width: 900px) {
-            .feature-grid {
-                grid-template-columns: repeat(2, 1fr);
+        /* TABLET */
+        @media (max-width: 1050px) {
+            .navbar {
+                padding: 16px 4%;
+                gap: 12px;
             }
 
-            .about {
-                grid-template-columns: 1fr;
+            .nav-links {
+                gap: 14px;
+                margin-right: 12px;
+            }
+
+            .nav-links a {
+                font-size: 13px;
+            }
+
+            .login-btn {
+                padding: 14px 25px;
+                min-width: 115px;
             }
         }
 
+        /* MOBILE */
         @media (max-width: 650px) {
             .navbar {
                 padding: 15px 5%;
@@ -436,6 +462,7 @@
                 justify-content: center;
                 gap: 16px;
                 flex-wrap: wrap;
+                margin: 0;
             }
 
             .nav-links a {
@@ -445,6 +472,7 @@
             .login-btn {
                 padding: 13px 25px;
                 min-width: 105px;
+                font-size: 15px;
             }
 
             .hero {
@@ -458,6 +486,10 @@
 
             .feature-grid, .steps, .why-grid,
             .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .about {
                 grid-template-columns: 1fr;
             }
 
@@ -487,6 +519,7 @@
         <a href="/login/" class="login-btn">Login</a>
     </nav>
 
+    <!-- HERO -->
     <section class="hero">
         <div class="hero-content">
             <span class="hero-tag">✨ YOUR JOURNEY, POWERED BY AI</span>
@@ -513,6 +546,7 @@
         </div>
     </section>
 
+    <!-- FEATURES -->
     <section class="features" id="features">
         <div class="section-heading">
             <span>WHAT WE OFFER</span>
@@ -573,6 +607,7 @@
         </div>
     </section>
 
+    <!-- HOW IT WORKS -->
     <section class="how-section" id="how-it-works">
         <div class="section-heading">
             <span>THREE SIMPLE STEPS</span>
@@ -601,6 +636,7 @@
         </div>
     </section>
 
+    <!-- ABOUT -->
     <section class="about" id="about">
         <img
             class="about-image"
@@ -633,6 +669,7 @@
         </div>
     </section>
 
+    <!-- WHY CHOOSE US -->
     <section class="why-section">
         <h2>Why Choose AI Trip Planner?</h2>
         <p>Make your travel planning experience simpler and more organized.</p>
@@ -658,12 +695,14 @@
         </div>
     </section>
 
+    <!-- CTA -->
     <section class="cta">
         <h2>Ready for Your Next Adventure?</h2>
         <p>Start planning your journey with AI Trip Planner today.</p>
         <a href="/register/" class="btn-primary">Start Planning Now →</a>
     </section>
 
+    <!-- FOOTER -->
     <footer id="contact">
         <div class="footer-content">
 
