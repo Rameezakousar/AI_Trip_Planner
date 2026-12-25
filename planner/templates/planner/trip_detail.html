@@ -1,9 +1,9 @@
+
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -11,180 +11,390 @@
 
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f6fc;
+            color: #263248;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 6%;
+            background: white;
+            box-shadow: 0 3px 15px rgba(0,0,0,.06);
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: #1769e0;
+        }
+
+        .navbar ul {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .navbar a {
+            text-decoration: none;
+            color: #344054;
+            font-weight: 600;
+        }
+
+        .navbar a:hover {
+            color: #1769e0;
+        }
+
+        .container {
+            max-width: 1050px;
+            width: 92%;
+            margin: 35px auto;
+        }
+
+        .hero {
+            position: relative;
+            background: linear-gradient(120deg, #1769e0, #7048d8);
+            color: white;
+            padding: 35px;
+            border-radius: 18px;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            color: #e7edff;
+            line-height: 1.6;
+        }
+
+        .trip-image {
+            width: 100%;
+            height: 330px;
+            object-fit: cover;
+            border-radius: 16px;
+            margin-bottom: 25px;
+            background: #e1e8f3;
+        }
+
+        .section-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 24px;
+            box-shadow: 0 5px 18px rgba(0,0,0,.05);
+            border: 1px solid #edf0f5;
+        }
+
+        .section-card h2 {
+            color: #1769e0;
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        .trip-info {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .info-item {
+            background: #f6f8fc;
+            padding: 17px;
+            border-radius: 10px;
+            line-height: 1.7;
+        }
+
+        .info-item strong {
+            color: #1769e0;
+        }
+
+        .weather-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .weather-item {
+            background: #edf4ff;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .weather-item h3 {
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 12px;
+        }
+
+        .weather-item p {
+            font-size: 19px;
+            font-weight: bold;
+            color: #1769e0;
+        }
+
+        .packing-list {
+            list-style: none;
+        }
+
+        .packing-list li {
+            padding: 12px;
+            border-bottom: 1px solid #edf0f5;
+            line-height: 1.5;
+        }
+
+        .packing-list li:last-child {
+            border-bottom: none;
+        }
+
+        .map-frame {
+            width: 100%;
+            height: 350px;
+            border: 0;
+            border-radius: 12px;
+        }
+
+        .maps-btn,
+        .back-btn {
+            display: inline-block;
+            padding: 13px 20px;
+            margin-top: 18px;
+            background: #1769e0;
+            color: white;
+            text-decoration: none;
+            border-radius: 9px;
+            font-weight: bold;
+        }
+
+        .itinerary {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            font-family: Arial, sans-serif;
+            background: #f7f9fd;
+            color: #344054;
+            padding: 22px;
+            border-radius: 12px;
+            line-height: 1.9;
+            font-size: 15px;
+            border: 1px solid #e5eaf2;
+        }
+
+        .back-btn {
+            margin-bottom: 35px;
+        }
+
+        @media(max-width: 650px) {
+            .navbar {
+                justify-content: center;
+                text-align: center;
+            }
+
+            .navbar ul {
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .hero {
+                padding: 25px 20px;
+            }
+
+            .hero h1 {
+                font-size: 25px;
+            }
+
+            .trip-info,
+            .weather-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .trip-image {
+                height: 220px;
+            }
+
+            .section-card {
+                padding: 19px;
+            }
+
+            .map-frame {
+                height: 270px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
 <nav class="navbar">
 
-    <div class="logo">
-        🌍 AI Trip Planner
-    </div>
+    <div class="logo">🌍 AI Trip Planner</div>
 
-    <ul><li><a href="/profile/">Profile</a></li>
-
+    <ul>
+        <li><a href="/profile/">Profile</a></li>
         <li><a href="/dashboard/">Dashboard</a></li>
         <li><a href="/plan-trip/">Plan Trip</a></li>
     </ul>
 
 </nav>
 
-<div style="max-width:900px; margin:40px auto; padding:20px;">
+<main class="container">
 
-    <h1>{{ trip.destination }}</h1>
-    <hr>
+    <section class="hero">
+        <h1>📍 {{ trip.destination }}</h1>
+        <p>Your personalized travel experience, powered by AI.</p>
+    </section>
 
-<hr>
+    {% if trip.image_url %}
+        <img
+            src="{{ trip.image_url }}"
+            alt="{{ trip.destination }}"
+            class="trip-image"
+        >
+    {% endif %}
 
-<h2>🌤 Current Weather</h2>
+    <section class="section-card">
 
+        <h2>🧳 Trip Overview</h2>
 
-<div style="
-background:white;
-padding:20px;
-border-radius:12px;
-box-shadow:0 5px 15px rgba(0,0,0,.15);
-margin:20px 0;
-color:#222;
-">
+        <div class="trip-info">
 
-<h2 style="color:#007bff;">🌤 Current Weather</h2>
+            <div class="info-item">
+                <strong>📅 Start Date</strong><br>
+                {{ trip.start_date }}
+            </div>
 
-{% if weather %}
+            <div class="info-item">
+                <strong>📅 End Date</strong><br>
+                {{ trip.end_date }}
+            </div>
 
-<h3>{{ trip.destination|title }}</h3>
+            <div class="info-item">
+                <strong>💰 Budget</strong><br>
+                ₹{{ trip.budget }}
+            </div>
 
-<p>🌡 <b>Temperature:</b> {{ weather.temp }} °C</p>
+            <div class="info-item">
+                <strong>👥 Travelers</strong><br>
+                {{ trip.travelers }}
+            </div>
 
-<p>💧 <b>Humidity:</b> {{ weather.humidity }}%</p>
+            <div class="info-item">
+                <strong>🏨 Hotel</strong><br>
+                {{ trip.hotel }}
+            </div>
 
-<p>☁ <b>Condition:</b> {{ weather.description }}</p>
+            <div class="info-item">
+                <strong>🚗 Transport</strong><br>
+                {{ trip.transport }}
+            </div>
 
-{% else %}
+        </div>
 
-<p>Weather unavailable.</p>
+    </section>
 
-{% endif %}
+    <section class="section-card">
 
+        <h2>🌤 Current Weather</h2>
 
-</div>
-<hr>
+        {% if weather %}
 
-<h2>🧳 Packing Checklist</h2>
+            <h3 style="margin-bottom:18px;">
+                {{ trip.destination|title }}
+            </h3>
 
-<ul>
-{% for item in packing_list %}
-    <li>✔ {{ item }}</li>
-{% endfor %}
-</ul>
+            <div class="weather-grid">
 
-<hr>
+                <div class="weather-item">
+                    <h3>🌡 Temperature</h3>
+                    <p>{{ weather.temp }} °C</p>
+                </div>
 
-<hr>
-    <img
-    src="{{ trip.image_url }}"
-    alt="{{ trip.destination }}"
-    style="
-        width:100%;
-        height:300px;
-        object-fit:cover;
-        border-radius:12px;
-        margin:20px 0;
-    "
->
+                <div class="weather-item">
+                    <h3>💧 Humidity</h3>
+                    <p>{{ weather.humidity }}%</p>
+                </div>
 
+                <div class="weather-item">
+                    <h3>☁ Condition</h3>
+                    <p>{{ weather.description }}</p>
+                </div>
 
-    <hr>
+            </div>
 
-    <p><strong>📅 Start Date:</strong> {{ trip.start_date }}</p>
+        {% else %}
 
-    <p><strong>📅 End Date:</strong> {{ trip.end_date }}</p>
+            <p>Weather information is currently unavailable.</p>
 
-    <p><strong>💰 Budget:</strong> ₹{{ trip.budget }}</p>
+        {% endif %}
 
-    <p><strong>👥 Travelers:</strong> {{ trip.travelers }}</p>
+    </section>
 
-    <p><strong>🏨 Hotel:</strong> {{ trip.hotel }}</p>
+    <section class="section-card">
 
-    <p><strong>🚗 Transport:</strong> {{ trip.transport }}</p>
+        <h2>🎒 Packing Checklist</h2>
 
-    <hr>
+        <ul class="packing-list">
 
-    <h2>🤖 AI Itinerary</h2>
-    <hr>
+            {% for item in packing_list %}
+                <li>✔ {{ item }}</li>
+            {% empty %}
+                <li>No packing suggestions available.</li>
+            {% endfor %}
 
-<h2>📍 Google Maps</h2>
+        </ul>
 
-<div style="
-background:white;
-padding:20px;
-border-radius:12px;
-margin:20px 0;
-">
+    </section>
 
-<iframe
-    width="100%"
-    height="350"
-    style="border:0;border-radius:10px;"
-    loading="lazy"
-    allowfullscreen
-    referrerpolicy="no-referrer-when-downgrade"
-    src="https://www.google.com/maps?q={{ trip.destination }}&output=embed">
-</iframe>
+    <section class="section-card">
 
-<br><br>
+        <h2>🗺 Explore on Google Maps</h2>
 
-<a
-href="https://www.google.com/maps/search/?api=1&query={{ trip.destination }}"
-target="_blank">
+        <iframe
+            class="map-frame"
+            loading="lazy"
+            allowfullscreen
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q={{ trip.destination|urlencode }}&output=embed">
+        </iframe>
 
-<button style="
-background:#007bff;
-color:white;
-padding:12px 20px;
-border:none;
-border-radius:8px;
-cursor:pointer;
-">
+        <a
+            class="maps-btn"
+            href="https://www.google.com/maps/search/?api=1&query={{ trip.destination|urlencode }}"
+            target="_blank"
+            rel="noopener noreferrer">
+            🗺 Open in Google Maps
+        </a>
 
-🗺 Open in Google Maps
+    </section>
 
-</button>
+    <section class="section-card">
 
-</a>
+        <h2>🤖 Your AI-Generated Itinerary</h2>
 
-</div>
+        <div class="itinerary">{{ trip.itinerary }}</div>
 
-    <pre style="
-        white-space: pre-wrap;
-        font-family: Arial, sans-serif;
-        background:#ffffff;
-        color:#222;
-        padding:20px;
-        border-radius:10px;
-        line-height:1.8;
-        font-size:16px;
-        border:1px solid #ddd;
-        overflow-x:auto;
-    ">{{ trip.itinerary }}</pre>
+    </section>
 
-    <br>
-
-    <a href="/dashboard/">
-        <button style="
-            padding:12px 20px;
-            border:none;
-            border-radius:8px;
-            background:#007bff;
-            color:white;
-            cursor:pointer;
-            font-size:16px;
-        ">
-            ⬅ Back to Dashboard
-        </button>
+    <a href="/dashboard/" class="back-btn">
+        ⬅ Back to Dashboard
     </a>
 
-</div>
+</main>
 
 </body>
 </html>
