@@ -10,9 +10,10 @@ from .ai import generate_trip
 from .models import Trip
 import requests
 WEATHER_API_KEY = "e3e847953fa43f409ca0cc2643f8a94c"
-def home(request):
-    return render(request, "planner/home.html")
+from django.http import HttpResponse
 
+def home(request):
+    return HttpResponse("AI TRIP PLANNER WORKING!")
 
 def login(request):
 
