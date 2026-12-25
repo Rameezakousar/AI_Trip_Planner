@@ -1,19 +1,36 @@
+
+import os
+import requests
+
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
 from django.contrib.auth import authenticate, login as auth_login, logout
 from django.contrib import messages
 from django.http import HttpResponse
-from reportlab.pdfgen import canvas
 from django.db.models import Sum, Count
+
+from reportlab.pdfgen import canvas
+
 from .ai import generate_trip
 from .models import Trip
-import requests
-WEATHER_API_KEY = "e3e847953fa43f409ca0cc2643f8a94c"
-from django.http import HttpResponse
+
+
+# API key from Render environment variables
+WEATHER_API_KEY = os.getenv("OPENWEATHER_API_KEY")
+
+
+# ==========================================
+# HOME
+# ==========================================
 
 def home(request):
-    return HttpResponse("AI TRIP PLANNER WORKING!")
+    return render(request, "planner/home.html")
+
+
+# ==========================================
+# LOGIN
+# ==========================================
 
 def login(request):
 
@@ -31,12 +48,16 @@ def login(request):
         if user is not None:
             auth_login(request, user)
             return redirect("dashboard")
-        else:
-            messages.error(request, "Invalid username or password.")
-            return redirect("login")
+
+        messages.error(request, "Invalid username or password.")
+        return redirect("login")
 
     return render(request, "planner/login.html")
 
+
+# ==========================================
+# REGISTER
+# ==========================================
 
 def register(request):
 
@@ -65,10 +86,20 @@ def register(request):
             password=password
         )
 
-        messages.success(request, "Account created successfully! Please login.")
+        messages.success(
+            request,
+            "Account created successfully! Please login."
+        )
+
         return redirect("login")
 
     return render(request, "planner/register.html")
+
+
+# ==========================================
+# DASHBOARD
+# ==========================================
+
 @login_required
 def dashboard(request):
 
@@ -110,6 +141,12 @@ def dashboard(request):
             "favorite_destination": favorite_destination,
         }
     )
+
+
+# ==========================================
+# PLAN TRIP
+# ==========================================
+
 @login_required
 def plan_trip(request):
 
@@ -135,7 +172,10 @@ def plan_trip(request):
                 transport
             )
 
-            image = f"https://picsum.photos/800/400?random={destination.lower()}"
+            image = (
+                f"https://picsum.photos/800/400"
+                f"?random={destination.lower()}"
+            )
 
             Trip.objects.create(
                 user=request.user,
@@ -153,23 +193,27 @@ def plan_trip(request):
             return render(
                 request,
                 "planner/result.html",
-                {
-                    "trip": trip
-                }
+                {"trip": trip}
             )
 
         except Exception as e:
 
-            print("Gemini Error:", e)
+            print("Trip Planning Error:", e)
 
             messages.error(
                 request,
-                "Gemini AI is temporarily unavailable or your API quota has been exceeded. Please try again later."
+                "AI trip planning is temporarily unavailable. Please try again."
             )
 
             return redirect("plan_trip")
 
     return render(request, "planner/plan_trip.html")
+
+
+# ==========================================
+# TRIP DETAILS
+# ==========================================
+
 @login_required
 def trip_detail(request, trip_id):
 
@@ -181,43 +225,48 @@ def trip_detail(request, trip_id):
 
     weather = {}
 
-    try:
+    if WEATHER_API_KEY:
 
-        url = (
-            f"https://api.openweathermap.org/data/2.5/weather?"
-            f"q={trip.destination}"
-            f"&appid={WEATHER_API_KEY}"
-            f"&units=metric"
-        )
+        try:
 
-        response = requests.get(url)
+            response = requests.get(
+                "https://api.openweathermap.org/data/2.5/weather",
+                params={
+                    "q": trip.destination,
+                    "appid": WEATHER_API_KEY,
+                    "units": "metric"
+                },
+                timeout=10
+            )
 
-        data = response.json()
-        print("URL:", url)
-        print("Weather Response:", data)
+            data = response.json()
 
-        if response.status_code == 200:
+            if response.status_code == 200:
 
-            weather = {
-                "temp": data["main"]["temp"],
-                "humidity": data["main"]["humidity"],
-                "description": data["weather"][0]["description"].title(),
-                "city": data["name"],
-            }
+                weather = {
+                    "temp": data["main"]["temp"],
+                    "humidity": data["main"]["humidity"],
+                    "description": data["weather"][0]["description"].title(),
+                    "city": data["name"],
+                }
 
-    except Exception as e:
+            else:
+                print("Weather API Error:", data)
 
-        print("Weather Error:", e)
+        except Exception as e:
+            print("Weather Error:", e)
+
+    else:
+        print("OPENWEATHER_API_KEY is missing.")
+
     packing_list = [
-    "Clothes",
-    "Mobile Charger",
-    "Power Bank",
-    "Water Bottle",
-    "Medicines",
-    "ID Proof",
-    
-]
-
+        "Clothes",
+        "Mobile Charger",
+        "Power Bank",
+        "Water Bottle",
+        "Medicines",
+        "ID Proof",
+    ]
 
     return render(
         request,
@@ -227,9 +276,12 @@ def trip_detail(request, trip_id):
             "weather": weather,
             "packing_list": packing_list,
         }
-    )            
-        
+    )
 
+
+# ==========================================
+# DELETE TRIP
+# ==========================================
 
 @login_required
 def delete_trip(request, trip_id):
@@ -240,11 +292,17 @@ def delete_trip(request, trip_id):
         user=request.user
     )
 
-    trip.delete()
-
-    messages.success(request, "Trip deleted successfully!")
+    if request.method == "POST":
+        trip.delete()
+        messages.success(request, "Trip deleted successfully!")
 
     return redirect("dashboard")
+
+
+# ==========================================
+# FAVORITE TRIP
+# ==========================================
+
 @login_required
 def toggle_favorite(request, trip_id):
 
@@ -254,10 +312,16 @@ def toggle_favorite(request, trip_id):
         user=request.user
     )
 
-    trip.favorite = not trip.favorite
-    trip.save()
+    if request.method == "POST":
+        trip.favorite = not trip.favorite
+        trip.save()
 
     return redirect("dashboard")
+
+
+# ==========================================
+# DOWNLOAD PDF
+# ==========================================
 
 @login_required
 def download_pdf(request, trip_id):
@@ -268,7 +332,10 @@ def download_pdf(request, trip_id):
         user=request.user
     )
 
-    response = HttpResponse(content_type='application/pdf')
+    response = HttpResponse(
+        content_type="application/pdf"
+    )
+
     response["Content-Disposition"] = (
         f'attachment; filename="{trip.destination}_itinerary.pdf"'
     )
@@ -283,26 +350,21 @@ def download_pdf(request, trip_id):
 
     pdf.setFont("Helvetica", 12)
 
-    pdf.drawString(50, y, f"Destination: {trip.destination}")
-    y -= 20
+    details = [
+        f"Destination: {trip.destination}",
+        f"Start Date: {trip.start_date}",
+        f"End Date: {trip.end_date}",
+        f"Budget: {trip.budget}",
+        f"Travelers: {trip.travelers}",
+        f"Hotel: {trip.hotel}",
+        f"Transport: {trip.transport}",
+    ]
 
-    pdf.drawString(50, y, f"Start Date: {trip.start_date}")
-    y -= 20
+    for detail in details:
+        pdf.drawString(50, y, detail[:100])
+        y -= 20
 
-    pdf.drawString(50, y, f"End Date: {trip.end_date}")
     y -= 20
-
-    pdf.drawString(50, y, f"Budget: ₹{trip.budget}")
-    y -= 20
-
-    pdf.drawString(50, y, f"Travelers: {trip.travelers}")
-    y -= 20
-
-    pdf.drawString(50, y, f"Hotel: {trip.hotel}")
-    y -= 20
-
-    pdf.drawString(50, y, f"Transport: {trip.transport}")
-    y -= 40
 
     pdf.setFont("Helvetica-Bold", 14)
     pdf.drawString(50, y, "AI Itinerary")
@@ -312,24 +374,33 @@ def download_pdf(request, trip_id):
 
     for line in trip.itinerary.split("\n"):
 
-        pdf.drawString(50, y, line[:100])
-        y -= 15
-
         if y < 50:
             pdf.showPage()
             pdf.setFont("Helvetica", 10)
             y = 800
+
+        pdf.drawString(50, y, line[:100])
+        y -= 15
 
     pdf.save()
 
     return response
 
 
+# ==========================================
+# LOGOUT
+# ==========================================
+
 def logout_view(request):
 
     logout(request)
 
     return redirect("home")
+
+
+# ==========================================
+# EDIT TRIP
+# ==========================================
 
 @login_required
 def edit_trip(request, trip_id):
@@ -341,30 +412,41 @@ def edit_trip(request, trip_id):
     )
 
     if request.method == "POST":
+
         trip.budget = request.POST.get("budget")
         trip.hotel = request.POST.get("hotel")
         trip.transport = request.POST.get("transport")
         trip.travelers = request.POST.get("travelers")
+
         trip.save()
 
-        messages.success(request, "Trip updated successfully!")
+        messages.success(
+            request,
+            "Trip updated successfully!"
+        )
+
         return redirect("dashboard")
 
     return render(
         request,
         "planner/edit_trip.html",
-        {
-            "trip": trip
-        }
+        {"trip": trip}
     )
+
+
+# ==========================================
+# PROFILE
+# ==========================================
+
 @login_required
 def profile(request):
 
-    trip_count = Trip.objects.filter(user=request.user).count()
+    trips = Trip.objects.filter(user=request.user)
 
-    total_budget = sum(
-        Trip.objects.filter(user=request.user)
-        .values_list("budget", flat=True)
+    trip_count = trips.count()
+
+    total_budget = (
+        trips.aggregate(total=Sum("budget"))["total"] or 0
     )
 
     return render(
@@ -375,4 +457,3 @@ def profile(request):
             "total_budget": total_budget,
         }
     )
-
