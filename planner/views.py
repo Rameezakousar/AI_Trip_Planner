@@ -9,7 +9,8 @@ from django.contrib.auth import authenticate, login as auth_login, logout
 from django.contrib import messages
 from django.http import HttpResponse
 from django.db.models import Sum, Count
-
+def home(request):
+    return render(request, "planner/home.html")
 from reportlab.pdfgen import canvas
 
 from .ai import generate_trip
