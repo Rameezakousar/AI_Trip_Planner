@@ -1,7 +1,8 @@
 {% load static %}
+<
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,65 +11,335 @@
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 
     <style>
-        body{
-            background:#f5f7fa;
-            font-family:Arial,sans-serif;
-            color:#222;
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
         }
 
-        .container{
-            max-width:1000px;
-            margin:40px auto;
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #263248;
         }
 
-        .trip-card{
-            background:#fff;
-            border-radius:12px;
-            padding:20px;
-            margin-bottom:20px;
-            box-shadow:0 5px 15px rgba(0,0,0,.1);
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 6%;
+            background: #fff;
+            box-shadow: 0 3px 15px rgba(0,0,0,.06);
+            flex-wrap: wrap;
+            gap: 15px;
         }
 
-        .trip-card h2{
-            color:#0077ff;
-            margin-bottom:15px;
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: #1769e0;
         }
 
-        .trip-card p{
-            color:#333;
-            margin:8px 0;
-            font-size:16px;
+        .navbar ul {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+            flex-wrap: wrap;
         }
 
-        .btn{
-            display:inline-block;
-            text-decoration:none;
-            padding:10px 18px;
-            border-radius:8px;
-            color:white;
-            font-weight:bold;
-            margin-top:15px;
+        .navbar ul a {
+            text-decoration: none;
+            color: #344054;
+            font-weight: 600;
         }
 
-        .view{
-            background:#0077ff;
+        .navbar ul a:hover {
+            color: #1769e0;
         }
 
-        .delete{
-            background:red;
-            margin-left:10px;
+        .login-btn {
+            background: #1769e0;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 1150px;
+            width: 92%;
+            margin: 35px auto;
+        }
+
+        .welcome {
+            background: linear-gradient(120deg, #1769e0, #7048d8);
+            color: white;
+            padding: 35px;
+            border-radius: 18px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 25px rgba(23,105,224,.17);
+        }
+
+        .welcome h1 {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .welcome p {
+            color: #e8efff;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .plan-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 20px;
+            border-radius: 9px;
+            background: white;
+            color: #1769e0;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .section-title {
+            margin: 28px 0 18px;
+            font-size: 23px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 35px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 24px;
+            border-radius: 15px;
+            box-shadow: 0 4px 18px rgba(0,0,0,.05);
+            border: 1px solid #edf0f5;
+        }
+
+        .stat-icon {
+            font-size: 28px;
+            margin-bottom: 14px;
+        }
+
+        .stat-card h3 {
+            font-size: 25px;
+            color: #1769e0;
+            margin-bottom: 7px;
+            overflow-wrap: anywhere;
+        }
+
+        .stat-card p {
+            color: #788397;
+            font-size: 14px;
+        }
+
+        .search-form {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0 25px;
+        }
+
+        .search-form input {
+            flex: 1;
+            min-width: 0;
+            padding: 14px;
+            border: 1px solid #dce2ec;
+            border-radius: 9px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .search-form input:focus {
+            border-color: #1769e0;
+        }
+
+        .search-form button {
+            border: none;
+            background: #1769e0;
+            color: white;
+            padding: 0 22px;
+            border-radius: 9px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .trip-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,.06);
+            border: 1px solid #edf0f5;
+            transition: transform .2s, box-shadow .2s;
+        }
+
+        .trip-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,.09);
+        }
+
+        .trip-image {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            background: #e9eef6;
+            display: block;
+        }
+
+        .trip-content {
+            padding: 25px;
+        }
+
+        .trip-content h2 {
+            color: #1769e0;
+            font-size: 23px;
+            margin-bottom: 20px;
+        }
+
+        .trip-info {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+
+        .info-item {
+            background: #f7f9fc;
+            padding: 13px;
+            border-radius: 9px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .info-item strong {
+            color: #344054;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            display: inline-block;
+            padding: 11px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            border: none;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .view {
+            background: #1769e0;
+            color: white;
+        }
+
+        .edit {
+            background: #fff0c2;
+            color: #805b00;
+        }
+
+        .favorite {
+            background: #ffe5ee;
+            color: #d63370;
+        }
+
+        .delete {
+            background: #ffe5e5;
+            color: #d62828;
+        }
+
+        .message {
+            padding: 14px 18px;
+            background: #e2f7e9;
+            color: #176b36;
+            border-radius: 9px;
+            margin-bottom: 20px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 45px 20px;
+        }
+
+        .empty-state h2 {
+            margin-bottom: 12px;
+        }
+
+        .empty-state p {
+            color: #788397;
+            margin-bottom: 18px;
+        }
+
+        @media (max-width: 700px) {
+            .navbar {
+                justify-content: center;
+                text-align: center;
+            }
+
+            .navbar ul {
+                justify-content: center;
+                gap: 16px;
+            }
+
+            .welcome {
+                padding: 25px 20px;
+            }
+
+            .welcome h1 {
+                font-size: 24px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .trip-info {
+                grid-template-columns: 1fr;
+            }
+
+            .trip-image {
+                height: 200px;
+            }
+
+            .trip-content {
+                padding: 18px;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+            .action-btn {
+                text-align: center;
+                width: 100%;
+            }
+
+            .search-form {
+                flex-direction: column;
+            }
+
+            .search-form button {
+                padding: 13px;
+            }
         }
     </style>
-
 </head>
 
 <body>
 
 <nav class="navbar">
-
-    <div class="logo">
-        🌍 AI Trip Planner
-    </div>
+    <div class="logo">🌍 AI Trip Planner</div>
 
     <ul>
         <li><a href="/profile/">Profile</a></li>
@@ -76,79 +347,59 @@
         <li><a href="/plan-trip/">Plan Trip</a></li>
     </ul>
 
-    <a href="/logout/" class="login-btn">
-        Logout
-    </a>
-
+    <a href="/logout/" class="login-btn">Logout</a>
 </nav>
 
-<div class="container">
+<main class="container">
 
-    <h1>Welcome {{ request.user.username }} 👋</h1>
+    <section class="welcome">
+        <h1>Welcome, {{ request.user.username }}! 👋</h1>
+        <p>Your next adventure starts here. Explore your saved trips and plan something amazing.</p>
 
-    <p>Your saved trips are shown below.</p>
-    <div class="stats">
+        <a href="/plan-trip/" class="plan-btn">
+            ✈ Plan a New Trip
+        </a>
+    </section>
 
-    <div class="stat-card">
-        <h2>✈</h2>
-        <h3>{{ trip_count }}</h3>
-        <p>Total Trips</p>
-    </div>
+    <h2 class="section-title">Your Travel Overview</h2>
 
-    <div class="stat-card">
-        <h2>💰</h2>
-        <h3>₹{{ total_budget }}</h3>
-        <p>Total Budget</p>
-    </div>
+    <section class="stats">
 
-    <div class="stat-card">
-        <h2>❤️</h2>
-        <h3>{{ favorite_destination }}</h3>
-        <p>Favorite Destination</p>
-    </div>
+        <div class="stat-card">
+            <div class="stat-icon">✈️</div>
+            <h3>{{ trip_count }}</h3>
+            <p>Total Trips</p>
+        </div>
 
-</div>
+        <div class="stat-card">
+            <div class="stat-icon">💰</div>
+            <h3>₹{{ total_budget }}</h3>
+            <p>Total Budget</p>
+        </div>
 
-<br>
+        <div class="stat-card">
+            <div class="stat-icon">❤️</div>
+            <h3>{{ favorite_destination }}</h3>
+            <p>Favorite Destination</p>
+        </div>
 
-    <br>
-    <form method="GET" style="margin-bottom:30px;">
+    </section>
 
-    <input
-        type="text"
-        name="search"
-        value="{{ search|default:''}}"
-        placeholder="🔍 Search destination..."
-        style="
-            width:300px;
-            padding:12px;
-            border:1px solid #ccc;
-            border-radius:8px;
-            font-size:16px;
-        "
-    >
+    <h2 class="section-title">My Saved Trips 🧳</h2>
 
-    <button
-        type="submit"
-        style="
-            padding:12px 20px;
-            background:#0077ff;
-            color:white;
-            border:none;
-            border-radius:8px;
-            cursor:pointer;
-        "
-    >
-       Search 
-    </button>
-
-</form>
+    <form method="GET" class="search-form">
+        <input
+            type="text"
+            name="search"
+            value="{{ search|default:'' }}"
+            placeholder="🔍 Search your destination..."
+        >
+        <button type="submit">Search</button>
+    </form>
 
     {% if messages %}
         {% for message in messages %}
-            <div style="background:#d4edda;color:#155724;padding:12px;border-radius:8px;margin-bottom:20px;">
-                {{ message }}
-            </div>
+            <div class="message">{{ message }}</div>
         {% endfor %}
     {% endif %}
 
@@ -156,100 +407,104 @@
 
         {% for trip in trips %}
 
-        <div class="trip-card">
+            <article class="trip-card">
 
-            <h2>📍 {{ trip.destination }}</h2>
-            <img
-               src="{{ trip.image_url }}"
-               style="
-               width:100%;
-               height:250px;
-               object-fit:cover;
-               border-radius:10px;
-               margin:15px 0;
-               "
-      >
+                {% if trip.image_url %}
+                    <img
+                        src="{{ trip.image_url }}"
+                        alt="{{ trip.destination }}"
+                        class="trip-image"
+                    >
+                {% else %}
+                    <div class="trip-image"></div>
+                {% endif %}
 
+                <div class="trip-content">
 
-            <p><strong>📅 Start Date:</strong> {{ trip.start_date }}</p>
+                    <h2>📍 {{ trip.destination }}</h2>
 
-            <p><strong>📅 End Date:</strong> {{ trip.end_date }}</p>
+                    <div class="trip-info">
 
-            <p><strong>💰 Budget:</strong> ₹{{ trip.budget }}</p>
+                        <div class="info-item">
+                            <strong>📅 Start Date</strong><br>
+                            {{ trip.start_date }}
+                        </div>
 
-            <p><strong>👥 Travelers:</strong> {{ trip.travelers }}</p>
+                        <div class="info-item">
+                            <strong>📅 End Date</strong><br>
+                            {{ trip.end_date }}
+                        </div>
 
-            <p><strong>🏨 Hotel:</strong> {{ trip.hotel }}</p>
+                        <div class="info-item">
+                            <strong>💰 Budget</strong><br>
+                            ₹{{ trip.budget }}
+                        </div>
 
-            <p><strong>🚗 Transport:</strong> {{ trip.transport }}</p>
-            <a href="{% url 'trip_detail' trip.id %}">
-    <button class="view-btn">
-        📄 View Itinerary
-    </button>
-</a>
+                        <div class="info-item">
+                            <strong>👥 Travelers</strong><br>
+                            {{ trip.travelers }}
+                        </div>
 
-<br><br>
+                        <div class="info-item">
+                            <strong>🏨 Hotel</strong><br>
+                            {{ trip.hotel }}
+                        </div>
 
+                        <div class="info-item">
+                            <strong>🚗 Transport</strong><br>
+                            {{ trip.transport }}
+                        </div>
 
-           <a href="{% url 'edit_trip' trip.id %}">
-              <button
-                 style="
-                    background:#ffc107;
-                    color:black;
-                    border:none;
-                    padding:10px 15px;
-                    border-radius:6px;
-                    cursor:pointer;
-                    margin-left:10px;
-               ">
-          ✏ Edit
-              </button>
-            </a> 
-            <a href="{% url 'toggle_favorite' trip.id %}">
-            <button style="
-             background:#ff4081;
-              color:white;
-            border:none;
-            padding:10px 15px;
-            border-radius:6px;
-            cursor:pointer;
-            margin-left:10px;
-    ">
-        {% if trip.favorite %}
-            ❤️ Favorite
-        {% else %}
-            🤍 Favorite
-        {% endif %}
-    </button>
-</a>
+                    </div>
 
-            <a href="{% url 'delete_trip' trip.id %}"
-               class="btn delete"
-               onclick="return confirm('Are you sure you want to delete this trip?');">
-                🗑 Delete
-            </a>
+                    <div class="actions">
 
-        </div>
+                        <a href="{% url 'trip_detail' trip.id %}"
+                           class="action-btn view">
+                            📄 View Itinerary
+                        </a>
+
+                        <a href="{% url 'edit_trip' trip.id %}"
+                           class="action-btn edit">
+                            ✏ Edit
+                        </a>
+
+                        <a href="{% url 'toggle_favorite' trip.id %}"
+                           class="action-btn favorite">
+                            {% if trip.favorite %}
+                                ❤️ Favorite
+                            {% else %}
+                                🤍 Add Favorite
+                            {% endif %}
+                        </a>
+
+                        <a href="{% url 'delete_trip' trip.id %}"
+                           class="action-btn delete"
+                           onclick="return confirm('Are you sure you want to delete this trip?');">
+                            🗑 Delete
+                        </a>
+
+                    </div>
+
+                </div>
+            </article>
 
         {% endfor %}
 
     {% else %}
 
-        <div class="trip-card">
+        <section class="trip-card empty-state">
+            <h2>🌍 No Trips Found</h2>
+            <p>You haven't saved any trips yet. Start planning your next adventure!</p>
 
-            <h2>No Trips Found 😔</h2>
-
-            <p>Create your first AI trip.</p>
-
-            <a href="/plan-trip/" class="btn view">
-                ✈ Plan My Trip
+            <a href="/plan-trip/" class="action-btn view">
+                ✈ Plan My First Trip
             </a>
-
-        </div>
+        </section>
 
     {% endif %}
 
-</div>
+</main>
 
 </body>
 </html>
