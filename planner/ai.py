@@ -1,12 +1,6 @@
+
 import os
-from dotenv import load_dotenv
 from google import genai
-
-load_dotenv()
-
-client = genai.Client(
-    api_key=os.getenv("GEMINI_API_KEY")
-)
 
 
 def generate_trip(destination, start_date, end_date, budget, travelers, hotel, transport):
@@ -36,6 +30,12 @@ Rules:
 """
 
     try:
+        api_key = os.getenv("GEMINI_API_KEY")
+
+        if not api_key:
+            raise ValueError("GEMINI_API_KEY is missing.")
+
+        client = genai.Client(api_key=api_key)
 
         response = client.models.generate_content(
             model="gemini-2.5-flash",
@@ -44,83 +44,31 @@ Rules:
 
         return response.text
 
-    except Exception:
+    except Exception as e:
+        print("Gemini Error:", e)
 
         return f"""
-🌍 TRIP SUMMARY
+TRIP SUMMARY
 
-Destination : {destination}
-
-Dates : {start_date} to {end_date}
-
-Travelers : {travelers}
-
-Budget : ₹{budget}
-
-Hotel : {hotel}
-
-Transport : {transport}
-
----------------------------------------
+Destination: {destination}
+Dates: {start_date} to {end_date}
+Travelers: {travelers}
+Budget: ₹{budget}
+Hotel: {hotel}
+Transport: {transport}
 
 DAY 1
-
-🌅 Morning
-• Check into hotel
-• Visit famous attractions
-
-🍽 Afternoon
-• Enjoy local lunch
-
-🌇 Evening
-• Shopping
-• Sunset point
-
----------------------------------------
+- Check into hotel
+- Visit famous attractions
+- Enjoy local food
 
 DAY 2
+- Visit museums
+- Explore local attractions
+- Enjoy shopping
 
-🌅 Morning
-• Visit museums
-
-🍽 Afternoon
-• Local sightseeing
-
-🌇 Evening
-• Street food
-
----------------------------------------
-
-🍴 Must Try Foods
-
-• Local Special Dish
-• Famous Dessert
-• Fresh Juice
-
----------------------------------------
-
-⭐ Top Attractions
-
-• Attraction 1
-• Attraction 2
-• Attraction 3
-
----------------------------------------
-
-🎒 Travel Tips
-
-✔ Carry water
-✔ Start early
-✔ Keep cash
-
----------------------------------------
-
-💰 Estimated Budget
-
-Hotel : ₹10000
-Food : ₹5000
-Transport : ₹4000
-Activities : ₹3000
-
-🎉 Have a wonderful trip!
+TRAVEL TIPS
+- Carry water
+- Start early
+- Keep your belongings safe
 """
