@@ -6,7 +6,7 @@ from django.contrib import messages
 from django.http import HttpResponse
 from reportlab.pdfgen import canvas
 from django.db.models import Sum, Count
-from .ai import generate_trip
+
 from .models import Trip
 import requests
 WEATHER_API_KEY = "e3e847953fa43f409ca0cc2643f8a94c"
