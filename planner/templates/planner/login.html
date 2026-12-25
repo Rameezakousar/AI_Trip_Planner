@@ -1,83 +1,287 @@
+
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Login | AI Trip Planner</title>
-
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #071b3a, #174ea6, #667eea);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 440px;
+        }
+
+        .login-card {
+            background: white;
+            padding: 42px 35px;
+            border-radius: 22px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+            text-align: center;
+        }
+
+        .logo {
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 18px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+        }
+
+        h1 {
+            color: #14213d;
+            font-size: 29px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #718096;
+            font-size: 14px;
+            margin-bottom: 28px;
+            line-height: 1.6;
+        }
+
+        .input-group {
+            text-align: left;
+            margin-bottom: 19px;
+        }
+
+        .input-group label {
+            display: block;
+            color: #344054;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 14px 15px;
+            border: 1px solid #dce3ed;
+            border-radius: 11px;
+            outline: none;
+            font-size: 15px;
+            background: #f9fbff;
+            transition: 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: #3978ed;
+            box-shadow: 0 0 0 3px rgba(57,120,237,0.12);
+            background: white;
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-wrapper input {
+            padding-right: 65px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: none;
+            color: #2563eb;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            margin-top: 8px;
+            border: none;
+            border-radius: 11px;
+            background: linear-gradient(135deg, #2563eb, #6d5dfc);
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(37,99,235,0.3);
+        }
+
+        .messages {
+            background: #fff0f0;
+            color: #b42318;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            text-align: left;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #a0aec0;
+            font-size: 12px;
+            margin: 24px 0;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: #e5eaf1;
+        }
+
+        .register-text {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .register-text a,
+        .home-link {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .register-text a:hover,
+        .home-link:hover {
+            text-decoration: underline;
+        }
+
+        .home-link {
+            display: inline-block;
+            margin-top: 25px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 480px) {
+            .login-card {
+                padding: 32px 23px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
 <div class="login-container">
-
     <div class="login-card">
 
-        <h1>✈ Welcome Back</h1>
+        <div class="logo">✈</div>
 
-        <p>Login to continue planning your dream trip.</p>
+        <h1>Welcome Back!</h1>
+        <p class="subtitle">
+            Your next adventure is waiting.<br>
+            Login to continue planning your journey.
+        </p>
 
         {% if messages %}
             {% for message in messages %}
-                <div style="
-                    background:#fdecea;
-                    color:#b71c1c;
-                    padding:10px;
-                    border-radius:8px;
-                    margin-bottom:15px;
-                    text-align:center;
-                ">
+                <div class="messages">
                     {{ message }}
                 </div>
             {% endfor %}
         {% endif %}
 
         <form method="POST">
-
             {% csrf_token %}
 
-            <input
-                type="text"
-                name="username"
-                placeholder="Username"
-                required
-            >
+            <div class="input-group">
+                <label for="username">Username</label>
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Enter your username"
+                    autocomplete="username"
+                    required
+                >
+            </div>
 
-            <input
-                type="password"
-                name="password"
-                placeholder="Password"
-                required
-            >
+            <div class="input-group">
+                <label for="password">Password</label>
+                <div class="password-wrapper">
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+                    <button
+                        type="button"
+                        class="toggle-password"
+                        onclick="togglePassword()"
+                    >Show</button>
+                </div>
+            </div>
 
-            <button type="submit">
-                Login
+            <button type="submit" class="login-btn">
+                Login to Your Account →
             </button>
-
         </form>
 
-        <br>
+        <div class="divider">NEW HERE?</div>
 
-        <a href="/register/">
-            Create New Account
-        </a>
+        <p class="register-text">
+            Don't have an account?
+            <a href="/register/">Create Account</a>
+        </p>
 
-        <br><br>
-
-        <a href="/">
-            ⬅ Back to Home
-        </a>
+        <a href="/" class="home-link">← Back to Home</a>
 
     </div>
-
 </div>
 
-</body>
+<script>
+    function togglePassword() {
+        const password = document.getElementById("password");
+        const button = document.querySelector(".toggle-password");
 
+        if (password.type === "password") {
+            password.type = "text";
+            button.textContent = "Hide";
+        } else {
+            password.type = "password";
+            button.textContent = "Show";
+        }
+    }
+</script>
+
+</body>
 </html>
