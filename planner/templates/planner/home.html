@@ -1,5 +1,6 @@
 
 
+
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
@@ -63,13 +64,25 @@
             color: #2563eb;
         }
 
+        /* UPDATED BIGGER LOGIN BUTTON */
         .login-btn {
+            display: inline-block;
             text-decoration: none;
-            background: #2563eb;
+            background: linear-gradient(135deg, #2563eb, #6d5dfc);
             color: white;
-            padding: 11px 23px;
-            border-radius: 9px;
-            font-weight: 600;
+            padding: 15px 38px;
+            min-width: 125px;
+            text-align: center;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            box-shadow: 0 5px 15px rgba(37, 99, 235, 0.25);
+            transition: 0.3s ease;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 9px 22px rgba(37, 99, 235, 0.35);
         }
 
         .hero {
@@ -423,6 +436,11 @@
 
             .nav-links a {
                 font-size: 12px;
+            }
+
+            .login-btn {
+                padding: 13px 25px;
+                min-width: 105px;
             }
 
             .hero {
